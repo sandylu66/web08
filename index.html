@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手作甜點的幸福配方 - 從零開始的法式烘焙課</title>
+    <style>
+        /* ==========================================
+           GLOBAL STYLES & VARIABLES
+           ========================================== */
+        :root {
+            --color-bg: #fffaf7;
+            --color-primary: #ffd3b6;
+            --color-primary-dark: #ffb7b2;
+            --color-secondary: #d4e09b;
+            --color-text: #6d5952;
+            --color-text-light: #9c847c;
+            --color-white: #ffffff;
+            --color-error: #ff8b94;
+            --font-main: 'Helvetica Neue', Arial, 'Noto Sans TC', sans-serif;
+            --shadow-sweet: 0 8px 24px rgba(255, 183, 178, 0.15);
+            --transition-smooth: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: var(--font-main);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 16px;
+            color: var(--color-text);
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .section-title::after {
+            content: '✿';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--color-primary-dark);
+            font-size: 1.2rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-text-light);
+            margin-bottom: 48px;
+            font-size: 1.1rem;
+        }
+
+        .btn-sweet {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 211, 182, 0.4);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-sweet:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 183, 178, 0.6);
+        }
+
+        /* CSS:NAVBAR-START */
+        .navbar {
+            background-color: rgba(255, 250, 247, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(109, 89, 82, 0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--color-text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo span {
+            color: var(--color-primary-dark);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-primary-dark);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .nav-toggle-bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--color-text);
+            border-radius: 3px;
+            transition: var(--transition-smooth);
+        }
+        /* CSS:NAVBAR-END */
+
+        /* CSS:HERO-START */
+        .hero-section {
+            padding-top: 180px;
+            padding-bottom: 120px;
+            background: linear-gradient(180deg, #fff3eb 0%, rgba(255, 250, 247, 0.4) 60%, var(--color-bg) 100%), 
+                        url('https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--color-white);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            border: 1px solid var(--color-primary);
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            line-height: 1.3;
+            margin-bottom: 24px;
+            color: var(--color-text);
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--color-text);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+        }
+        /* CSS:HERO-END */
+
+        /* CSS:ABOUT-START */
+        .about-section {
+            padding: 100px 0;
+            background-color: var(--color-white);
+        }
+
+        .about-grid {
+            display: flex;
+            align-items: center;
+            gap: 64px;
+        }
+
+        .about-visual {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-img {
+            width: 340px;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 50% 40% 60% 50% / 50% 50% 50% 50%;
+            box-shadow: var(--shadow-sweet);
+            border: 8px solid var(--color-bg);
+            animation: blob-bounce 8s ease-in-out infinite;
+        }
+
+        @keyframes blob-bounce {
+            0%, 100% { border-radius: 50% 40% 60% 50% / 50% 50% 50% 50%; }
+            50% { border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%; }
+        }
+
+        .about-content {
+            flex: 1.2;
+        }
+
+        .about-tag {
+            color: var(--color-primary-dark);
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .about-story {
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .about-philosophy {
+            background-color: var(--color-bg);
+            padding: 24px;
+            border-radius: 16px;
+            border-right: 4px dashed var(--color-primary-dark);
+        }
+
+        .about-philosophy h3 {
+            margin-bottom: 8px;
+            color: var(--color-text);
+            font-size: 1.2rem;
+        }
+        /* CSS:ABOUT-END */
+
+        /* CSS:SKILLS-START */
+        .skills-section {
+            padding: 100px 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .skill-card {
+            background-color: var(--color-white);
+            padding: 0 0 32px 0;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-sweet);
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(255, 211, 182, 0.2);
+            overflow: hidden;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(255, 183, 178, 0.3);
+        }
+
+        .skill-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            margin-bottom: 24px;
+        }
+
+        .skill-name {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--color-text);
+            padding: 0 24px;
+        }
+
+        .skill-desc {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            padding: 0 24px;
+        }
+        /* CSS:SKILLS-END */
+
+        /* CSS:PROJECTS-START */
+        .projects-section {
+            padding: 100px 0;
+            background-color: var(--color-white);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .project-card {
+            background-color: var(--color-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+            text-align: left;
+            font-family: inherit;
+            color: inherit;
+            width: 100%;
+        }
+
+        .project-card:hover {
+            transform: scale(1.02);
+        }
+
+        .project-img-holder {
+            height: 240px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        .project-img-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(109, 89, 82, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-weight: bold;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .project-card:hover .project-img-overlay {
+            opacity: 1;
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+        }
+
+        /* Lightbox Modal */
+        .sweet-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(109, 89, 82, 0.8);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+            padding: 24px;
+        }
+
+        .sweet-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-wrapper {
+            background-color: var(--color-bg);
+            padding: 32px;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateY(-30px);
+            transition: var(--transition-smooth);
+        }
+
+        .sweet-modal.open .modal-wrapper {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--color-text-light);
+            z-index: 10;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+        }
+        /* CSS:PROJECTS-END */
+
+        /* CSS:CONTACT-START */
+        .contact-section {
+            padding: 100px 0;
+        }
+
+        .contact-grid {
+            display: flex;
+            gap: 64px;
+            align-items: flex-start;
+        }
+
+        .contact-info-block {
+            flex: 1;
+        }
+
+        .contact-card {
+            background-color: var(--color-white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-sweet);
+        }
+
+        .info-item {
+            margin-bottom: 24px;
+        }
+
+        .info-item h3 {
+            margin-bottom: 4px;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .info-item p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .contact-form-block {
+            flex: 1.5;
+            background-color: var(--color-white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-sweet);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #fff3eb;
+            background-color: var(--color-bg);
+            border-radius: 12px;
+            font-family: var(--font-main);
+            color: var(--color-text);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background-color: var(--color-white);
+        }
+
+        .error-msg {
+            color: var(--color-error);
+            font-size: 0.85rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-group.has-error .form-control {
+            border-color: var(--color-error);
+        }
+
+        .form-group.has-error .error-msg {
+            display: block;
+        }
+        /* CSS:CONTACT-END */
+
+        /* CSS:BACK-TO-TOP-START */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-white);
+            border: 2px solid var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-sweet);
+            transition: var(--transition-smooth);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--color-primary);
+            transform: translateY(-4px);
+        }
+        /* CSS:BACK-TO-TOP-END */
+
+        /* ==========================================
+           RESPONSIVE STYLES
+           ========================================== */
+        @media (max-width: 992px) {
+            .about-grid, .contact-grid {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .skills-grid, .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contact-info-block, .contact-form-block {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .skills-grid, .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Mobile Navbar */
+            .nav-toggle { display: flex; }
+            .nav-menu {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--color-white);
+                flex-direction: column;
+                gap: 0;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+            }
+            .nav-menu.open {
+                max-height: 300px;
+            }
+            .nav-item {
+                border-bottom: 1px solid #fff3eb;
+                text-align: center;
+            }
+            .nav-link {
+                display: block;
+                padding: 16px;
+            }
+            
+            /* Hamburger animation */
+            .nav-toggle.open .nav-toggle-bar:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+            .nav-toggle.open .nav-toggle-bar:nth-child(2) {
+                opacity: 0;
+            }
+            .nav-toggle.open .nav-toggle-bar:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SECTION:NAVBAR-START -->
+    <nav class="navbar" aria-label="主要導覽">
+        <div class="container navbar-container">
+            <a href="#" class="nav-logo">🌸 <span>Sweet</span> Lily</a>
+            <button class="nav-toggle" aria-label="切換導覽選單" aria-expanded="false">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="nav-link active">首頁</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">關於理念</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link">經典課程</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link">成果展示</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">甜蜜預約</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- SECTION:NAVBAR-END -->
+
+    <!-- SECTION:HERO-START -->
+    <header class="hero-section">
+        <div class="container hero-container">
+            <small class="hero-badge">100% 新手友善烘焙課</small>
+            <h1 class="hero-title">手作甜點的幸福配方：<br>從零開始的法式烘焙課</h1>
+            <p class="hero-subtitle">不需廚藝基礎，用烤箱敲開法式優雅的大門，為日常烤出第一抹甜。</p>
+            <button type="button" class="btn-sweet hero-cta">開啟我的烘焙旅程</button>
+        </div>
+    </header>
+    <!-- SECTION:HERO-END -->
+
+    <main>
+        <!-- SECTION:ABOUT-START -->
+        <section class="about-section" id="about" aria-label="關於講師">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-visual">
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=500&h=500&q=80" alt="烘焙生活家 莉莉老師正在廚房做甜點" class="about-img">
+                    </div>
+                    <div class="about-content">
+                        <span class="about-tag">Meet Your Instructor</span>
+                        <h2 class="about-story-title" style="margin-bottom: 16px; font-size: 1.8rem;">打造甜點的微型度假</h2>
+                        <p class="about-story">我是烘焙生活家 莉莉。從一個連烤箱都不會開的上班族，到如今擁有萬人追蹤的甜點部落客。我花費了五年時間，在自家廚房實驗出最適合新手的失敗率零食譜。</p>
+                        <div class="about-philosophy">
+                            <h3>💡 教學核心理念</h3>
+                            <p>讓甜點成為你生活中的微型度假。不需要專業烤箱或高昂工具，只要跟著步驟，你也能在週末午後，親手為生活注入滿滿的儀式感。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION:ABOUT-END -->
+
+        <!-- SECTION:SKILLS-START -->
+        <section class="skills-section" id="skills">
+            <div class="container">
+                <h2 class="section-title">本課經典午茶核心</h2>
+                <p class="section-subtitle">精心拆解三大法式指標，帶你一手掌握</p>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <img src="https://images.unsplash.com/photo-1751813992864-aacc9f738450?q=80&w=687&auto=format&fit=crop" alt="鮮綠色手作抹茶戚風蛋糕" class="skill-img">
+                        <h3 class="skill-name">小山園抹茶戚風</h3>
+                        <p class="skill-desc">解密蛋白霜黃金打發比例，烤出完美澎鬆、輕盈不塌陷的細緻蛋糕體。</p>
+                    </article>
+                    <article class="skill-card">
+                        <img src="https://plus.unsplash.com/premium_photo-1713840472081-5ee6c5b63536?q=80&w=687&auto=format&fit=crop" alt="細緻烤模內、表面鋪滿完美金黃微焦糖脆殼的法式烤布蕾" class="skill-img">
+                        <h3 class="skill-name">法式焦糖香草烤布蕾</h3>
+                        <p class="skill-desc">精準拿捏滑嫩蛋奶液的黃金交融點，親手敲出薄脆糖衣的喀啦爽脆感。</p>
+                    </article>
+                    <article class="skill-card">
+                        <img src="https://plus.unsplash.com/premium_photo-1669559808868-ecb62fcb0ede?q=80&w=690&auto=format&fit=crop" alt="剛出爐、立體凸肚臍上色完美的經典法式貝殼紋瑪德蓮" class="skill-img">
+                        <h3 class="skill-name">經典香濃瑪德蓮</h3>
+                        <p class="skill-desc">掌握麵糊熟成溫控技術，在家也能輕鬆烤出完美迷人的法式優雅凸肚臍。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION:SKILLS-END -->
+
+        <!-- SECTION:PROJECTS-START -->
+        <section class="projects-section" id="projects">
+            <div class="container">
+                <h2 class="section-title">學員精彩成果</h2>
+                <p class="section-subtitle">點擊卡片放大，一窺未來餐桌上的儀式感</p>
+                <div class="projects-grid">
+                    <button type="button" class="project-card" data-title="小山園抹茶戚風" data-desc="翠綠濃郁的抹茶戚風，淋上如白雪般滑順的鮮奶油，每切開一塊，都是一場視覺與味覺的午茶饗宴。" data-img="https://images.unsplash.com/photo-1751813992864-aacc9f738450?q=80&w=800&auto=format&fit=crop">
+                        <span class="project-img-holder">
+                            <img src="https://images.unsplash.com/photo-1751813992864-aacc9f738450?q=80&w=687&auto=format&fit=crop" alt="學員手作抹茶戚風成果" class="project-img">
+                            <span class="project-img-overlay">點擊放大</span>
+                        </span>
+                        <span class="project-info" style="display: block;">
+                            <span class="project-title" style="display: block; font-weight: bold;">小山園抹茶戚風</span>
+                            <span class="project-desc" style="display: block;">翠綠濃郁的抹茶戚風，淋上如白雪般滑順的鮮奶油...</span>
+                        </span>
+                    </button>
+                    <button type="button" class="project-card" data-title="法式焦糖香草烤布蕾" data-desc="輕輕敲碎金黃酥脆的焦糖表面，底下是滿滿黑香子蘭籽的濃郁蛋奶香，一口吃下最純粹的法式優雅。" data-img="https://plus.unsplash.com/premium_photo-1713840472081-5ee6c5b63536?q=80&w=800&auto=format&fit=crop">
+                        <span class="project-img-holder">
+                            <img src="https://plus.unsplash.com/premium_photo-1713840472081-5ee6c5b63536?q=80&w=687&auto=format&fit=crop" alt="學員手作法式烤布蕾成果" class="project-img">
+                            <span class="project-img-overlay">點擊放大</span>
+                        </span>
+                        <span class="project-info" style="display: block;">
+                            <span class="project-title" style="display: block; font-weight: bold;">法式焦糖香草烤布蕾</span>
+                            <span class="project-desc" style="display: block;">輕輕敲碎金黃酥脆的焦糖表面，底下是滿滿香子蘭籽...</span>
+                        </span>
+                    </button>
+                    <button type="button" class="project-card" data-title="經典香濃瑪德蓮" data-desc="剛出爐的瑪德蓮帶著誘人的蜂蜜香氣，那抹小巧可愛的凸肚臍，是週末午後搭配伯爵茶那堤的完美句點。" data-img="https://plus.unsplash.com/premium_photo-1669559808868-ecb62fcb0ede?q=80&w=800&auto=format&fit=crop">
+                        <span class="project-img-holder">
+                            <img src="https://plus.unsplash.com/premium_photo-1669559808868-ecb62fcb0ede?q=80&w=690&auto=format&fit=crop" alt="學員手作蜂蜜瑪德蓮擺盤" class="project-img">
+                            <span class="project-img-overlay">點擊放大</span>
+                        </span>
+                        <span class="project-info" style="display: block;">
+                            <span class="project-title" style="display: block; font-weight: bold;">經典香濃瑪德蓮</span>
+                            <span class="project-desc" style="display: block;">剛出爐的瑪德蓮帶著誘人的蜂蜜香氣，那抹小巧可愛...</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Modal Container -->
+        <div class="sweet-modal" role="dialog" aria-modal="true" aria-hidden="true">
+            <div class="modal-wrapper">
+                <button type="button" class="modal-close" aria-label="關閉彈窗">&times;</button>
+                <img src="" alt="" class="modal-img">
+                <h3 class="modal-title"></h3>
+                <p class="modal-text" style="color: var(--color-text-light);"></p>
+            </div>
+        </div>
+        <!-- SECTION:PROJECTS-END -->
+
+        <!-- SECTION:CONTACT-START -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <h2 class="section-title">預約甜蜜午後</h2>
+                <p class="section-subtitle">填寫表單，跟著莉莉老師一起開啟你的第一堂烘焙生活課</p>
+                <div class="contact-grid">
+                    <div class="contact-info-block">
+                        <div class="contact-card">
+                            <h2 style="margin-bottom: 24px; font-size: 1.4rem;">莉莉的工作室</h2>
+                            <div class="info-item">
+                                <h3>📍 工作室地點</h3>
+                                <p>台中市（近文山游泳池/優漾複合運動會館）</p>
+                            </div>
+                            <div class="info-item">
+                                <h3>✉ 聯絡信箱</h3>
+                                <p><a href="mailto:sweet-lily@bakinglife.com">sweet-lily@bakinglife.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form-block">
+                        <form class="sweet-form" novalidate>
+                            <div class="form-group">
+                                <label class="form-label">學員姓名</label>
+                                <input type="text" class="form-control val-name" placeholder="例：小甜" required>
+                                <span class="error-msg">請填寫您的稱呼</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">電子信箱</label>
+                                <input type="email" class="form-control val-email" placeholder="example@email.com" required>
+                                <span class="error-msg">請輸入正確的電子信箱格式</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">預約上課人數</label>
+                                <select class="form-control val-count" required>
+                                    <option value="">請選擇人數</option>
+                                    <option value="1">1 人手作</option>
+                                    <option value="2">2 人同行</option>
+                                    <option value="3">3 人以上團體</option>
+                                </select>
+                                <span class="error-msg">請選擇預約人數</span>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">想對莉莉老師說的話 / 烘焙經驗</label>
+                                <textarea class="form-control" rows="4" placeholder="可以告訴我你最想學什麼，或目前的烘焙瓶頸唷！"></textarea>
+                            </div>
+                            <button type="submit" class="btn-sweet" style="width: 100%;">送出甜蜜預約</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION:CONTACT-END -->
+    </main>
+
+    <!-- SECTION:BACK-TO-TOP-START -->
+    <button type="button" class="back-to-top" aria-label="回到頂部">☝</button>
+    <!-- SECTION:BACK-TO-TOP-END -->
+
+    <script>
+        /* JS:NAVBAR-START */
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // 漢堡選單開合 + ARIA 狀態切換
+        navToggle.addEventListener('click', () => {
+            const isOpen = navToggle.classList.toggle('open');
+            navMenu.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // 點擊連結後自動關閉選單，並更新 Active 狀態
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('open');
+                navMenu.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                
+                navLinks.forEach(item => item.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+        /* JS:NAVBAR-END */
+
+        /* JS:HERO-START */
+        const heroCta = document.querySelector('.hero-cta');
+        // CTA 平滑捲動至 Contact
+        heroCta.addEventListener('click', () => {
+            const targetSection = document.querySelector('#contact');
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        /* JS:HERO-END */
+
+        /* JS:PROJECTS-START */
+        const projectCards = document.querySelectorAll('.project-card');
+        const sweetModal = document.querySelector('.sweet-modal');
+        const modalClose = document.querySelector('.modal-close');
+        const modalImg = document.querySelector('.modal-img');
+        const modalTitle = document.querySelector('.modal-title');
+        const modalText = document.querySelector('.modal-text');
+
+        // 開啟 Modal 并注入動態圖片路徑
+        projectCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.getAttribute('data-title');
+                const desc = card.getAttribute('data-desc');
+                const imgUrl = card.getAttribute('data-img');
+
+                modalImg.setAttribute('src', imgUrl);
+                modalImg.setAttribute('alt', title);
+                modalTitle.textContent = title;
+                modalText.textContent = desc;
+
+                sweetModal.classList.add('open');
+                sweetModal.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        // 關閉 Modal 函式
+        const closeModal = () => {
+            sweetModal.classList.remove('open');
+            sweetModal.setAttribute('aria-hidden', 'true');
+        };
+
+        modalClose.addEventListener('click', closeModal);
+
+        // 點擊 Modal 外部背景關閉
+        sweetModal.addEventListener('click', (e) => {
+            if (e.target === sweetModal) {
+                closeModal();
+            }
+        });
+        /* JS:PROJECTS-END */
+
+        /* JS:CONTACT-START */
+        const sweetForm = document.querySelector('.sweet-form');
+        const nameInput = document.querySelector('.val-name');
+        const emailInput = document.querySelector('.val-email');
+        const countInput = document.querySelector('.val-count');
+
+        sweetForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isFormValid = true;
+
+            // 驗證姓名
+            if (nameInput.value.trim() === '') {
+                nameInput.parentElement.classList.add('has-error');
+                isFormValid = false;
+            } else {
+                nameInput.parentElement.classList.remove('has-error');
+            }
+
+            // 驗證信箱
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(emailInput.value.trim())) {
+                emailInput.parentElement.classList.add('has-error');
+                isFormValid = false;
+            } else {
+                emailInput.parentElement.classList.remove('has-error');
+            }
+
+            // 驗證人數
+            if (countInput.value === '') {
+                countInput.parentElement.classList.add('has-error');
+                isFormValid = false;
+            } else {
+                countInput.parentElement.classList.remove('has-error');
+            }
+
+            // 若驗證通過則彈出成功提示
+            if (isFormValid) {
+                alert(`✨ 預約成功！ ✨\n親愛的 ${nameInput.value}，莉莉老師已收到您的報名預約，稍後我們將寄送確認信至 ${emailInput.value}，期待與你共享美好的午茶烘焙時光！`);
+                sweetForm.reset();
+            }
+        });
+
+        // 輸入時即時清除錯誤紅字
+        const formInputs = [nameInput, emailInput, countInput];
+        formInputs.forEach(input => {
+            input.addEventListener('input', () => {
+                if (input.value.trim() !== '') {
+                    input.parentElement.classList.remove('has-error');
+                }
+            });
+        });
+        /* JS:CONTACT-END */
+
+        /* JS:BACK-TO-TOP-START */
+        const backToTopBtn = document.querySelector('.back-to-top');
+
+        // 監聽滾動事件
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        // 點擊回到頂部
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        /* JS:BACK-TO-TOP-END */
+    </script>
+</body>
+</html>
